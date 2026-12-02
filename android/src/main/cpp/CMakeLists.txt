@@ -50,6 +50,7 @@ target_include_directories(godot-cpp INTERFACE ${LIBGODOT_CPP_DIR}/include)
 file(GLOB rtngodot_SRC CONFIGURE_DEPENDS *.cpp)
 file(GLOB rtngodot_common_SRC CONFIGURE_DEPENDS ../../../../common/*.cpp)
 add_library(rtngodot SHARED ${rtngodot_SRC} ${rtngodot_common_SRC})
+target_link_options(rtngodot PRIVATE "-Wl,-z,max-page-size=16384")
 
 target_include_directories(rtngodot PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}

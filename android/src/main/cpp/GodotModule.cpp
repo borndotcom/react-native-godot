@@ -231,7 +231,7 @@ GDExtensionBool GDE_EXPORT gdextension_default_init(GDExtensionInterfaceGetProcA
 }
 }
 
-static void frameCallback64(int64_t frameTimeNanos, void *data) {
+static void frameCallback(long /* frameTimeNanos */, void *data) {
 	GodotModule *self = (GodotModule *)data;
 	if (!self->is_paused()) {
 		godot::GodotInstance *instance = self->get_instance();
@@ -241,7 +241,7 @@ static void frameCallback64(int64_t frameTimeNanos, void *data) {
 			instance->iteration();
 		}
 		AChoreographer *choreographer = AChoreographer_getInstance();
-		AChoreographer_postFrameCallback64(choreographer, frameCallback64, data);
+		AChoreographer_postFrameCallback(choreographer, frameCallback, data);
 	}
 }
 
@@ -348,7 +348,7 @@ godot::GodotInstance *GodotModule::get_or_create_instance(std::vector<std::strin
 
 	if (instance->start()) {
 		AChoreographer *choreographer = AChoreographer_getInstance();
-		AChoreographer_postFrameCallback64(choreographer, frameCallback64, this);
+		AChoreographer_postFrameCallback(choreographer, frameCallback, this);
 	}
 
 	{
@@ -523,7 +523,7 @@ void GodotModule::updateState() {
 		// Register the frame callback again
 		data->thread.enqueue([this]() {
 			AChoreographer *choreographer = AChoreographer_getInstance();
-			AChoreographer_postFrameCallback64(choreographer, frameCallback64, this);
+			AChoreographer_postFrameCallback(choreographer, frameCallback, this);
 		});
 	}
 }

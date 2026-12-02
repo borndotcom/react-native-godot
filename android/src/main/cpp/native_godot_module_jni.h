@@ -26,7 +26,7 @@
 #include <ReactCommon/CallInvokerHolder.h>
 #include <fbjni/fbjni.h>
 #include <jsi/jsi.h>
-#include <react/jni/CxxModuleWrapper.h>
+// CxxModuleWrapper is not used here and is absent from current React Native.
 
 using namespace facebook;
 

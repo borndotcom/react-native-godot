@@ -174,7 +174,11 @@ function resolveRepoRelative(relativePath) {
     const parentNameDir = path.join(destBaseFull, name);
 
     // Temporary location for the zip file.
-    const tmpPath = path.join(os.tmpdir(), filename);
+    // A private directory per download: a fixed name in os.tmpdir() lets two
+    // installs on one machine (CI runners, parallel jobs) overwrite or delete
+    // each other's zip, which fails as a checksum mismatch or ENOENT.
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "react-native-godot-"));
+    const tmpPath = path.join(tmpDir, filename);
 
     // -----------------------------------------------------------------
     // Skip logic: if target folder exists and is non‑empty, skip entry.
@@ -264,10 +268,8 @@ function resolveRepoRelative(relativePath) {
       console.error(`Error processing ${name}: ${err.message}`);
       process.exit(1);
     } finally {
-      // Clean up temporary file
-      if (fs.existsSync(tmpPath)) {
-        fs.unlinkSync(tmpPath);
-      }
+      // Clean up the temporary download directory
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   }
 
